@@ -179,29 +179,42 @@ class AppDatabase {
     ''');
 
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS flight_compensation_claims (
+      CREATE TABLE IF NOT EXISTS group_travelers (
         id TEXT PRIMARY KEY,
         trip_id TEXT NOT NULL,
-        flight_number TEXT NOT NULL,
-        carrier_name TEXT NOT NULL,
-        origin_iata TEXT NOT NULL,
-        destination_iata TEXT NOT NULL,
-        is_carrier_eu INTEGER NOT NULL,
-        flight_date TEXT NOT NULL,
-        disruption_type TEXT NOT NULL,
-        delay_minutes INTEGER NOT NULL,
-        cancellation_notice_days INTEGER,
-        is_extraordinary INTEGER NOT NULL,
-        passenger_name TEXT NOT NULL,
-        booking_reference TEXT NOT NULL,
-        is_eligible INTEGER NOT NULL,
-        compensation_eur REAL NOT NULL,
-        compensation_gbp REAL NOT NULL,
-        primary_jurisdiction TEXT NOT NULL,
-        status TEXT NOT NULL,
-        claim_letter TEXT NOT NULL,
-        notes TEXT NOT NULL,
+        name TEXT NOT NULL,
+        role TEXT NOT NULL,
+        avatar_initials TEXT NOT NULL,
         created_at INTEGER NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS group_shared_expenses (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        paid_by_traveler_id TEXT NOT NULL,
+        original_amount REAL NOT NULL,
+        currency_code TEXT NOT NULL,
+        amount_usd REAL NOT NULL,
+        split_mode TEXT NOT NULL,
+        shares_json TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS group_settlement_payments (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        from_traveler_id TEXT NOT NULL,
+        to_traveler_id TEXT NOT NULL,
+        amount_usd REAL NOT NULL,
+        method TEXT NOT NULL,
+        note TEXT NOT NULL,
+        settled_at INTEGER NOT NULL
       )
     ''');
   }
@@ -275,6 +288,46 @@ class AppDatabase {
       )
     ''');
 
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS group_travelers (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        role TEXT NOT NULL,
+        avatar_initials TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS group_shared_expenses (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        paid_by_traveler_id TEXT NOT NULL,
+        original_amount REAL NOT NULL,
+        currency_code TEXT NOT NULL,
+        amount_usd REAL NOT NULL,
+        split_mode TEXT NOT NULL,
+        shares_json TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS group_settlement_payments (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        from_traveler_id TEXT NOT NULL,
+        to_traveler_id TEXT NOT NULL,
+        amount_usd REAL NOT NULL,
+        method TEXT NOT NULL,
+        note TEXT NOT NULL,
+        settled_at INTEGER NOT NULL
+      )
+    ''');
+
     final tripsCount = Sqflite.firstIntValue(
       await db.rawQuery('SELECT COUNT(*) FROM trips'),
     );
@@ -303,6 +356,15 @@ class AppDatabase {
       for (final plan in MockExpeditions.initialJetlagPlans) {
         batch.insert('jetlag_plans', plan);
       }
+      for (final traveler in MockExpeditions.initialGroupTravelers) {
+        batch.insert('group_travelers', traveler);
+      }
+      for (final gExp in MockExpeditions.initialGroupSharedExpenses) {
+        batch.insert('group_shared_expenses', gExp);
+      }
+      for (final gStl in MockExpeditions.initialGroupSettlementPayments) {
+        batch.insert('group_settlement_payments', gStl);
+      }
 
       await batch.commit(noResult: true);
     } else {
@@ -327,6 +389,23 @@ class AppDatabase {
         }
         await batch.commit(noResult: true);
       }
+
+      final travelersCount = Sqflite.firstIntValue(
+        await db.rawQuery('SELECT COUNT(*) FROM group_travelers'),
+      );
+      if (travelersCount == null || travelersCount == 0) {
+        final batch = db.batch();
+        for (final traveler in MockExpeditions.initialGroupTravelers) {
+          batch.insert('group_travelers', traveler);
+        }
+        for (final gExp in MockExpeditions.initialGroupSharedExpenses) {
+          batch.insert('group_shared_expenses', gExp);
+        }
+        for (final gStl in MockExpeditions.initialGroupSettlementPayments) {
+          batch.insert('group_settlement_payments', gStl);
+        }
+        await batch.commit(noResult: true);
+      }
     }
   }
 
@@ -340,6 +419,9 @@ class AppDatabase {
     await db.delete('jetlag_plans');
     await db.delete('saved_currency_conversions');
     await db.delete('flight_compensation_claims');
+    await db.delete('group_settlement_payments');
+    await db.delete('group_shared_expenses');
+    await db.delete('group_travelers');
     await db.delete('trips');
   }
 }

@@ -363,4 +363,97 @@ class LocalStorageDatasource {
       whereArgs: [claimId],
     );
   }
+
+  // Group Travelers & Collaborative Settlement Matrix
+  Future<List<Map<String, dynamic>>> getGroupTravelersForTrip(
+    String tripId,
+  ) async {
+    final db = await _db;
+    return await db.query(
+      'group_travelers',
+      where: 'trip_id = ?',
+      whereArgs: [tripId],
+      orderBy: 'created_at ASC',
+    );
+  }
+
+  Future<void> insertGroupTraveler(Map<String, dynamic> travelerMap) async {
+    final db = await _db;
+    await db.insert(
+      'group_travelers',
+      travelerMap,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteGroupTraveler(String travelerId) async {
+    final db = await _db;
+    await db.delete(
+      'group_travelers',
+      where: 'id = ?',
+      whereArgs: [travelerId],
+    );
+  }
+
+  Future<List<Map<String, dynamic>>> getGroupSharedExpensesForTrip(
+    String tripId,
+  ) async {
+    final db = await _db;
+    return await db.query(
+      'group_shared_expenses',
+      where: 'trip_id = ?',
+      whereArgs: [tripId],
+      orderBy: 'created_at DESC',
+    );
+  }
+
+  Future<void> insertGroupSharedExpense(Map<String, dynamic> expenseMap) async {
+    final db = await _db;
+    await db.insert(
+      'group_shared_expenses',
+      expenseMap,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteGroupSharedExpense(String expenseId) async {
+    final db = await _db;
+    await db.delete(
+      'group_shared_expenses',
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+  }
+
+  Future<List<Map<String, dynamic>>> getGroupSettlementPaymentsForTrip(
+    String tripId,
+  ) async {
+    final db = await _db;
+    return await db.query(
+      'group_settlement_payments',
+      where: 'trip_id = ?',
+      whereArgs: [tripId],
+      orderBy: 'settled_at DESC',
+    );
+  }
+
+  Future<void> insertGroupSettlementPayment(
+    Map<String, dynamic> paymentMap,
+  ) async {
+    final db = await _db;
+    await db.insert(
+      'group_settlement_payments',
+      paymentMap,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteGroupSettlementPayment(String paymentId) async {
+    final db = await _db;
+    await db.delete(
+      'group_settlement_payments',
+      where: 'id = ?',
+      whereArgs: [paymentId],
+    );
+  }
 }

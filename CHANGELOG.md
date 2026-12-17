@@ -5,6 +5,19 @@ All notable changes to VoyageAI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-17
+
+### Added
+- Sprint 5: Collaborative Multi-Traveler Group Expense Settlement & Debt Minimization Matrix.
+  - Pure Greedy Min-Cash-Flow optimization engine (`DebtMinimizationEngine`) with exact pairwise pair cancellation compressing N x N bilateral debt edges into minimum required transfers.
+  - Full bilateral Pairwise Debt Matrix (`Row Owes Column`) alongside recommended minimum-edge cash-flow transfers and transaction-savings telemetry.
+  - Equal split (with deterministic largest-remainder cent distribution) and exact custom share split modes across multiple currencies (`USD`, `PKR`, `EUR`, `JPY`, `AED`).
+  - One-tap `"Settle"` action recording settlement payments in SQLite (`Bank Transfer`, `Cash`, `Wise / Revolut`, `Card Offset`) with full undo/revert history.
+  - Squad roster management (`GroupTraveler`) with protected deletion checks, participant-based ledger filtering, and formatted settlement dossier clipboard export.
+  - Three normalized SQLite tables (`group_travelers`, `group_shared_expenses`, `group_settlement_payments`) with pre-seeded multi-currency squads for Hunza, Tokyo, and Swiss Alps expeditions.
+  - Integrated into `ItineraryView` header tool strip and `ExpenseLedgerView` cockpit, with zero hardcoded colors, unique FAB `heroTag: 'fab_group_settlement_add'`, and responsive 360dp landscape layout.
+  - Comprehensive unit & widget test suite including `sqflite_common_ffi` persistence verification.
+
 ## [1.0.2] - 2026-11-19
 
 ### Added

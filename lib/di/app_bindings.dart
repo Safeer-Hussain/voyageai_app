@@ -6,6 +6,7 @@ import '../domain/repositories/currency_repository.dart';
 import '../domain/repositories/document_repository.dart';
 import '../domain/repositories/expense_repository.dart';
 import '../domain/repositories/flight_claim_repository.dart';
+import '../domain/repositories/group_settlement_repository.dart';
 import '../domain/repositories/itinerary_repository.dart';
 import '../domain/repositories/jetlag_repository.dart';
 import '../domain/repositories/packing_repository.dart';
@@ -15,6 +16,7 @@ import '../presentation/currency/controllers/currency_cheat_sheet_controller.dar
 import '../presentation/document_vault/controllers/document_vault_controller.dart';
 import '../presentation/expense_ledger/controllers/expense_ledger_controller.dart';
 import '../presentation/flight_evaluator/controllers/flight_claim_controller.dart';
+import '../presentation/group_settlement/controllers/group_settlement_controller.dart';
 import '../presentation/itinerary/controllers/itinerary_controller.dart';
 import '../presentation/jetlag/controllers/jetlag_controller.dart';
 import '../presentation/packing/controllers/packing_checklist_controller.dart';
@@ -54,6 +56,13 @@ class AppBindings extends Bindings {
 
     Get.put<FlightClaimController>(
       FlightClaimController(sl<FlightClaimRepository>()),
+    );
+
+    Get.put<GroupSettlementController>(
+      GroupSettlementController(
+        sl<GroupSettlementRepository>(),
+        sl<SharedPreferences>(),
+      ),
     );
 
     Get.put<AiConciergeController>(

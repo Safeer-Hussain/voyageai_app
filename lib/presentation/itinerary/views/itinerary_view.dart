@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../controllers/itinerary_controller.dart';
 import '../../currency/views/currency_cheat_sheet_view.dart';
 import '../../flight_evaluator/views/flight_delay_evaluator_view.dart';
+import '../../group_settlement/views/group_settlement_view.dart';
 import '../../jetlag/views/jetlag_planner_view.dart';
 import '../../packing/views/packing_checklist_view.dart';
 import 'widgets/activity_card.dart';
@@ -232,6 +233,13 @@ class ItineraryView extends StatelessWidget {
                     icon: Icons.gavel,
                     label: 'Flight Delay (EU261)',
                     onTap: () => Get.to(() => const FlightDelayEvaluatorView()),
+                    colorScheme: colorScheme,
+                  ),
+                  const SizedBox(width: 6),
+                  _buildHeaderToolChip(
+                    icon: Icons.groups_outlined,
+                    label: 'Group Settlement',
+                    onTap: () => Get.to(() => const GroupSettlementView()),
                     colorScheme: colorScheme,
                   ),
                   const SizedBox(width: 6),

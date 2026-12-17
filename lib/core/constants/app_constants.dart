@@ -1,6 +1,6 @@
 class AppConstants {
   static const String appName = 'VoyageAI';
-  static const String appVersion = '1.0.2+3';
+  static const String appVersion = '1.0.3+4';
   static const String appBuild = 'Enterprise Edition';
 
   // Platform Channels

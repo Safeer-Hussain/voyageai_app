@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../currency/views/currency_cheat_sheet_view.dart';
+import '../../group_settlement/views/group_settlement_view.dart';
 import '../../itinerary/controllers/itinerary_controller.dart';
 import '../controllers/expense_ledger_controller.dart';
 import 'widgets/add_expense_sheet.dart';
@@ -309,6 +310,33 @@ class ExpenseLedgerView extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => Get.to(() => const GroupSettlementView()),
+                icon: Icon(
+                  Icons.groups_outlined,
+                  size: 16,
+                  color: colorScheme.primary,
+                ),
+                label: Text(
+                  'Group Split & Debt Matrix',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.primary,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  side: BorderSide(color: colorScheme.outlineVariant),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
               ),
             ),
           ],
