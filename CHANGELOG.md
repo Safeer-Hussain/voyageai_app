@@ -5,6 +5,18 @@ All notable changes to VoyageAI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2027-01-01
+
+### Added
+- Sprint 6: High-Altitude Acclimatization & Acute Mountain Sickness (AMS) Telemetry Tracker.
+  - Pure physiological and ISA standard-atmosphere engine (`AcclimatizationEngine`) computing barometric pressure (hPa), effective oxygen availability percentage, altitude safety bands, and daily hydration targets.
+  - Official 2018 Lake Louise AMS Score evaluator (`headache`, `gi`, `fatigue`, `dizziness` domains, 0-12 scale requiring `headache >= 1` for AMS diagnosis) with immediate HACE/HAPE red-flag and severe hypoxemia (`SpO2 < 70%`) emergency override.
+  - UIAA/WMS safe ascent-rate monitoring (flagging sleeping elevation jumps > 500 m/day above 3,000 m), recommended rest-day prescriptions, and fallback descent elevations.
+  - Dual full-width `fl_chart` `LineChart` visualizations tracking checkpoint elevation profile (m/ft toggleable) and pulse oximetry (`SpO2 %`) saturation trends with `reservedSize: 0` on hidden axes.
+  - Live barometric altitude sync from `TelemetryHudController`, severity filtering chips, SQLite persistence (`acclimatization_checkins` table with seeded Hunza, Swiss Alps, and Tokyo telemetry), and exportable clinical AMS radio/medic dossier.
+  - Integrated into `ItineraryView` header tool strip and `TelemetryHudView` actions, with zero hardcoded colors, unique FAB `heroTag: 'fab_acclimatization_log_checkin'`, and responsive 360dp landscape and narrow portrait layouts.
+  - Comprehensive unit, `sqflite_common_ffi` persistence, and multi-viewport widget test suite.
+
 ## [1.0.3] - 2026-12-17
 
 ### Added

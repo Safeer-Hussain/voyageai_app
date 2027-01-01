@@ -6,6 +6,7 @@ import 'package:voyage_ai_app/core/theme/app_theme.dart';
 import 'package:voyage_ai_app/core/theme/theme_controller.dart';
 import 'package:voyage_ai_app/di/app_bindings.dart';
 import 'package:voyage_ai_app/di/service_locator.dart';
+import 'package:voyage_ai_app/domain/repositories/acclimatization_repository.dart';
 import 'package:voyage_ai_app/domain/repositories/concierge_repository.dart';
 import 'package:voyage_ai_app/domain/repositories/currency_repository.dart';
 import 'package:voyage_ai_app/domain/repositories/document_repository.dart';
@@ -20,6 +21,7 @@ import 'package:voyage_ai_app/presentation/currency/views/currency_cheat_sheet_v
 import 'package:voyage_ai_app/presentation/currency/views/widgets/merchant_tip_calculator.dart';
 import 'package:voyage_ai_app/presentation/currency/views/widgets/quick_reference_table.dart';
 
+import '../unit/acclimatization_controller_test.dart';
 import '../unit/ai_concierge_controller_test.dart';
 import '../unit/currency_cheat_sheet_controller_test.dart';
 import '../unit/document_vault_controller_test.dart';
@@ -99,6 +101,13 @@ void main() {
     }
     sl.registerSingleton<GroupSettlementRepository>(
       MockGroupSettlementRepository(),
+    );
+
+    if (sl.isRegistered<AcclimatizationRepository>()) {
+      sl.unregister<AcclimatizationRepository>();
+    }
+    sl.registerSingleton<AcclimatizationRepository>(
+      MockAcclimatizationRepository(),
     );
   });
 

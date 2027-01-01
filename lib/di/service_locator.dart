@@ -6,6 +6,7 @@ import '../core/platform/telemetry_bridge.dart';
 import '../core/storage/app_database.dart';
 import '../core/theme/theme_controller.dart';
 import '../data/datasources/local_storage_datasource.dart';
+import '../data/repositories/acclimatization_repository_impl.dart';
 import '../data/repositories/concierge_repository_impl.dart';
 import '../data/repositories/currency_repository_impl.dart';
 import '../data/repositories/document_repository_impl.dart';
@@ -16,6 +17,7 @@ import '../data/repositories/itinerary_repository_impl.dart';
 import '../data/repositories/jetlag_repository_impl.dart';
 import '../data/repositories/packing_repository_impl.dart';
 import '../data/repositories/telemetry_repository_impl.dart';
+import '../domain/repositories/acclimatization_repository.dart';
 import '../domain/repositories/concierge_repository.dart';
 import '../domain/repositories/currency_repository.dart';
 import '../domain/repositories/document_repository.dart';
@@ -139,6 +141,13 @@ Future<void> initServiceLocator({
   }
   sl.registerLazySingleton<GroupSettlementRepository>(
     () => GroupSettlementRepositoryImpl(sl<LocalStorageDatasource>()),
+  );
+
+  if (sl.isRegistered<AcclimatizationRepository>()) {
+    sl.unregister<AcclimatizationRepository>();
+  }
+  sl.registerLazySingleton<AcclimatizationRepository>(
+    () => AcclimatizationRepositoryImpl(sl<LocalStorageDatasource>()),
   );
 
   // Controllers

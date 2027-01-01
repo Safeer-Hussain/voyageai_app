@@ -217,6 +217,25 @@ class AppDatabase {
         settled_at INTEGER NOT NULL
       )
     ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS acclimatization_checkins (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        checkpoint_name TEXT NOT NULL,
+        altitude_meters REAL NOT NULL,
+        spo2_percent INTEGER NOT NULL,
+        heart_rate_bpm INTEGER NOT NULL,
+        headache_score INTEGER NOT NULL,
+        gi_score INTEGER NOT NULL,
+        fatigue_score INTEGER NOT NULL,
+        dizziness_score INTEGER NOT NULL,
+        red_flags_json TEXT NOT NULL,
+        hydration_liters REAL NOT NULL,
+        notes TEXT NOT NULL,
+        recorded_at INTEGER NOT NULL
+      )
+    ''');
   }
 
   Future<void> seedInitialDataIfEmpty() async {
@@ -328,6 +347,25 @@ class AppDatabase {
       )
     ''');
 
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS acclimatization_checkins (
+        id TEXT PRIMARY KEY,
+        trip_id TEXT NOT NULL,
+        checkpoint_name TEXT NOT NULL,
+        altitude_meters REAL NOT NULL,
+        spo2_percent INTEGER NOT NULL,
+        heart_rate_bpm INTEGER NOT NULL,
+        headache_score INTEGER NOT NULL,
+        gi_score INTEGER NOT NULL,
+        fatigue_score INTEGER NOT NULL,
+        dizziness_score INTEGER NOT NULL,
+        red_flags_json TEXT NOT NULL,
+        hydration_liters REAL NOT NULL,
+        notes TEXT NOT NULL,
+        recorded_at INTEGER NOT NULL
+      )
+    ''');
+
     final tripsCount = Sqflite.firstIntValue(
       await db.rawQuery('SELECT COUNT(*) FROM trips'),
     );
@@ -364,6 +402,9 @@ class AppDatabase {
       }
       for (final gStl in MockExpeditions.initialGroupSettlementPayments) {
         batch.insert('group_settlement_payments', gStl);
+      }
+      for (final ams in MockExpeditions.initialAcclimatizationCheckIns) {
+        batch.insert('acclimatization_checkins', ams);
       }
 
       await batch.commit(noResult: true);
@@ -406,6 +447,17 @@ class AppDatabase {
         }
         await batch.commit(noResult: true);
       }
+
+      final amsCount = Sqflite.firstIntValue(
+        await db.rawQuery('SELECT COUNT(*) FROM acclimatization_checkins'),
+      );
+      if (amsCount == null || amsCount == 0) {
+        final batch = db.batch();
+        for (final ams in MockExpeditions.initialAcclimatizationCheckIns) {
+          batch.insert('acclimatization_checkins', ams);
+        }
+        await batch.commit(noResult: true);
+      }
     }
   }
 
@@ -422,6 +474,7 @@ class AppDatabase {
     await db.delete('group_settlement_payments');
     await db.delete('group_shared_expenses');
     await db.delete('group_travelers');
+    await db.delete('acclimatization_checkins');
     await db.delete('trips');
   }
 }

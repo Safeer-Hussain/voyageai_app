@@ -456,4 +456,46 @@ class LocalStorageDatasource {
       whereArgs: [paymentId],
     );
   }
+
+  // High-Altitude Acclimatization & AMS Telemetry Check-Ins
+  Future<List<Map<String, dynamic>>> getAcclimatizationCheckInsForTrip(
+    String tripId,
+  ) async {
+    final db = await _db;
+    return await db.query(
+      'acclimatization_checkins',
+      where: 'trip_id = ?',
+      whereArgs: [tripId],
+      orderBy: 'recorded_at DESC',
+    );
+  }
+
+  Future<void> insertAcclimatizationCheckIn(
+    Map<String, dynamic> checkInMap,
+  ) async {
+    final db = await _db;
+    await db.insert(
+      'acclimatization_checkins',
+      checkInMap,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteAcclimatizationCheckIn(String checkInId) async {
+    final db = await _db;
+    await db.delete(
+      'acclimatization_checkins',
+      where: 'id = ?',
+      whereArgs: [checkInId],
+    );
+  }
+
+  Future<void> clearAcclimatizationCheckInsForTrip(String tripId) async {
+    final db = await _db;
+    await db.delete(
+      'acclimatization_checkins',
+      where: 'trip_id = ?',
+      whereArgs: [tripId],
+    );
+  }
 }

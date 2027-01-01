@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../acclimatization/views/acclimatization_tracker_view.dart';
 import '../controllers/telemetry_hud_controller.dart';
 import 'compass_rose_painter.dart';
 
@@ -213,6 +214,26 @@ class TelemetryHudView extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => Get.to(() => const AcclimatizationTrackerView()),
+              icon: Icon(
+                Icons.monitor_heart_outlined,
+                size: 16,
+                color: colorScheme.primary,
+              ),
+              label: Text(
+                'AMS & Acclimatization Tracker',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.primary,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: colorScheme.outlineVariant),
+              ),
             ),
           ],
         );

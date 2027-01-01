@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/repositories/acclimatization_repository.dart';
 import '../domain/repositories/concierge_repository.dart';
 import '../domain/repositories/currency_repository.dart';
 import '../domain/repositories/document_repository.dart';
@@ -11,6 +12,7 @@ import '../domain/repositories/itinerary_repository.dart';
 import '../domain/repositories/jetlag_repository.dart';
 import '../domain/repositories/packing_repository.dart';
 import '../domain/repositories/telemetry_repository.dart';
+import '../presentation/acclimatization/controllers/acclimatization_controller.dart';
 import '../presentation/ai_concierge/controllers/ai_concierge_controller.dart';
 import '../presentation/currency/controllers/currency_cheat_sheet_controller.dart';
 import '../presentation/document_vault/controllers/document_vault_controller.dart';
@@ -63,6 +65,10 @@ class AppBindings extends Bindings {
         sl<GroupSettlementRepository>(),
         sl<SharedPreferences>(),
       ),
+    );
+
+    Get.put<AcclimatizationController>(
+      AcclimatizationController(sl<AcclimatizationRepository>()),
     );
 
     Get.put<AiConciergeController>(

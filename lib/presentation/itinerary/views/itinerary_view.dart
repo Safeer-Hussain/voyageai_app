@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/itinerary_controller.dart';
+import '../../acclimatization/views/acclimatization_tracker_view.dart';
 import '../../currency/views/currency_cheat_sheet_view.dart';
 import '../../flight_evaluator/views/flight_delay_evaluator_view.dart';
 import '../../group_settlement/views/group_settlement_view.dart';
@@ -240,6 +241,14 @@ class ItineraryView extends StatelessWidget {
                     icon: Icons.groups_outlined,
                     label: 'Group Settlement',
                     onTap: () => Get.to(() => const GroupSettlementView()),
+                    colorScheme: colorScheme,
+                  ),
+                  const SizedBox(width: 6),
+                  _buildHeaderToolChip(
+                    icon: Icons.monitor_heart_outlined,
+                    label: 'AMS & Altitude',
+                    onTap: () =>
+                        Get.to(() => const AcclimatizationTrackerView()),
                     colorScheme: colorScheme,
                   ),
                   const SizedBox(width: 6),
